@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>VibeTunes</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body>
+    <div class="bg-orbs" aria-hidden="true">
+      <span class="orb orb--1"></span>
+      <span class="orb orb--2"></span>
+      <span class="orb orb--3"></span>
+    </div>
+
+    <header class="app-header">
+      <div class="app-header__inner">
+        <div class="app-header__brand">
+          <h1 class="app-title">VibeTunes</h1>
+          <p class="app-subtitle">
+            Minimal glassy player for your nightly sessions.
+          </p>
+        </div>
+
+        <div class="search">
+          <label class="sr-only" for="searchInput">Search music</label>
+          <input
+            id="searchInput"
+            class="search__input"
+            type="search"
+            placeholder="Search songs, artists, or albums"
+            autocomplete="off"
+            inputmode="search"
+          />
+        </div>
+      </div>
+    </header>
+
+    <main class="app-shell">
+      <section class="player" aria-label="Music player">
+        <div class="player__layout">
+          <div class="player__visual">
+            <div class="player__cover-wrap">
+              <img
+                id="cover"
+                class="player__cover"
+                src="https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=700&q=80"
+                alt="Album cover"
+                loading="lazy"
+              />
+            </div>
+          </div>
+
+          <div class="player__content">
+            <header class="player__header">
+              <p class="player__badge">Now Playing</p>
+              <div class="player__meta">
+                <h2 id="title" class="player__title">Neon Drift</h2>
+                <p id="artist" class="player__artist">Astra Pulse</p>
+              </div>
+            </header>
+
+            <div class="player__controls" aria-label="Playback controls">
+              <button
+                id="prevBtn"
+                class="btn btn--icon"
+                type="button"
+                aria-label="Previous track"
+              >
+                <span class="icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="M6.25 6.5v11"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                    />
+                    <path
+                      d="M18 6.8l-8.6 4.8a.5.5 0 0 0 0 .9L18 17.2"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </span>
+              </button>
+
+              <button
+                id="playBtn"
+                class="btn btn--play"
+                type="button"
+                aria-label="Play"
+              >
+                <span class="icon icon--play" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M10 8.5v7l6-3.5-6-3.5Z" fill="currentColor" />
+                  </svg>
+                </span>
+              </button>
+
+              <button
+                id="nextBtn"
+                class="btn btn--icon"
+                type="button"
+                aria-label="Next track"
+              >
+                <span class="icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="M17.75 6.5v11"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                    />
+                    <path
+                      d="M6 6.8l8.6 4.8a.5.5 0 0 1 0 .9L6 17.2"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </span>
+              </button>
+            </div>
+
+            <div class="progress" aria-label="Song progress">
+              <div
+                id="progressContainer"
+                class="progress__track"
+                role="progressbar"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="35"
+              >
+                <div
+                  id="progress"
+                  class="progress__fill"
+                  style="width: 35%"
+                ></div>
+              </div>
+
+              <div class="progress__labels" aria-hidden="true">
+                <span class="progress__time">1:12</span>
+                <span class="progress__time">3:24</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="top-tracks" aria-label="Top tracks">
+        <header class="top-tracks__header">
+          <div>
+            <h3 class="top-tracks__title">Top Tracks</h3>
+            <p class="top-tracks__subtitle">
+              Curated vibes to keep you in the flow.
+            </p>
+          </div>
+          <p class="top-tracks__hint">Scroll</p>
+        </header>
+
+        <div
+          id="topTracks"
+          class="top-tracks__rail"
+          role="list"
+          aria-label="Top tracks list"
+        >
+          <a
+            class="trackItem"
+            id="trackItem1"
+            href="#"
+            role="listitem"
+            aria-label="Top track 1"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=400&q=80"
+              alt=""
+              loading="lazy"
+            />
+          </a>
+
+          <a
+            class="trackItem"
+            id="trackItem2"
+            href="#"
+            role="listitem"
+            aria-label="Top track 2"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1521334726092-b509a19597c1?auto=format&fit=crop&w=400&q=80"
+              alt=""
+              loading="lazy"
+            />
+          </a>
+
+          <a
+            class="trackItem"
+            id="trackItem3"
+            href="#"
+            role="listitem"
+            aria-label="Top track 3"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=400&q=80"
+              alt=""
+              loading="lazy"
+            />
+          </a>
+
+          <a
+            class="trackItem"
+            id="trackItem4"
+            href="#"
+            role="listitem"
+            aria-label="Top track 4"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=400&q=80"
+              alt=""
+              loading="lazy"
+            />
+          </a>
+
+          <a
+            class="trackItem"
+            id="trackItem5"
+            href="#"
+            role="listitem"
+            aria-label="Top track 5"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1520697222865-7a61e597b5b1?auto=format&fit=crop&w=400&q=80"
+              alt=""
+              loading="lazy"
+            />
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <audio id="audio" preload="metadata"></audio>
+    <script src="index.js"></script>
+  </body>
+</html>
